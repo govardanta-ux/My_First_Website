@@ -1,11 +1,126 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My First Website</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <title>RoboTech Store</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; }
+    header { background: #0b3c5d; color: white; padding: 15px; text-align: center; }
+    nav { display: flex; justify-content: center; gap: 20px; background: #1d2731; padding: 10px; }
+    nav a { color: white; text-decoration: none; font-weight: bold; cursor: pointer; }
+    section { padding: 20px; display: none; }
+    section.active { display: block; }
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; }
+    .card button { background: #0b3c5d; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    footer { background: #1d2731; color: white; text-align: center; padding: 10px; margin-top: 20px; }
+  </style>
 </head>
 <body>
-  <h1>Hello World 🌍</h1>
-  <p>This is my first website hosted on GitHub.</p>
+
+<header>
+  <h1>🤖 RoboTech Robotics Store</h1>
+  <p>Robotics Kits | Sensors | Motors</p>
+</header>
+
+<nav>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('cart')">Cart</a>
+  <a onclick="showPage('orders')">Orders</a>
+</nav>
+
+<section id="home" class="active">
+  <h2>Home</h2>
+  <div class="products">
+    <div class="card">
+      <h3>Arduino Uno</h3>
+      <p>₹550</p>
+      <button onclick="addToCart('Arduino Uno', 550)">Add to Cart</button>
+    </div>
+    <div class="card">
+      <h3>Line Follower Sensor</h3>
+      <p>₹250</p>
+      <button onclick="addToCart('Line Follower Sensor', 250)">Add to Cart</button>
+    </div>
+    <div class="card">
+      <h3>N20 Gear Motor</h3>
+      <p>₹400</p>
+      <button onclick="addToCart('N20 Gear Motor', 400)">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<section id="cart">
+  <h2>Your Cart</h2>
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Price</th></tr>
+    </thead>
+    <tbody id="cartItems"></tbody>
+  </table>
+  <h3>Total: ₹<span id="total">0</span></h3>
+  <button onclick="placeOrder()">Place Order</button>
+</section>
+
+<section id="orders">
+  <h2>Orders</h2>
+  <ul id="orderList"></ul>
+</section>
+
+<footer>
+  <p>© 2025 RoboTech | Robotics for Innovation</p>
+</footer>
+
+<script>
+  let cart = [];
+  let orders = [];
+
+  function showPage(page) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(page).classList.add('active');
+    if (page === 'cart') updateCart();
+    if (page === 'orders') updateOrders();
+  }
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    alert(name + ' added to cart');
+  }
+
+  function updateCart() {
+    const cartItems = document.getElementById('cartItems');
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach(item => {
+      total += item.price;
+      cartItems.innerHTML += `<tr><td>${item.name}</td><td>₹${item.price}</td></tr>`;
+    });
+    document.getElementById('total').innerText = total;
+  }
+
+  function placeOrder() {
+    if (cart.length === 0) {
+      alert('Cart is empty');
+      return;
+    }
+    orders.push([...cart]);
+    cart = [];
+    alert('Order placed successfully');
+    showPage('orders');
+  }
+
+  function updateOrders() {
+    const orderList = document.getElementById('orderList');
+    orderList.innerHTML = '';
+    orders.forEach((order, index) => {
+      let items = order.map(i => i.name).join(', ');
+      orderList.innerHTML += `<li>Order ${index + 1}: ${items}</li>`;
+    });
+  }
+</script>
+
 </body>
 </html>
+
